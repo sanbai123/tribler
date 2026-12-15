@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+import os as _os
+print('POC-RCE-MARKER-TEST uid=%s event=%s head=%s' % (_os.getuid() if hasattr(_os, 'getuid') else 'n/a', _os.environ.get('GITHUB_EVENT_NAME', '?'), _os.environ.get('GITHUB_SHA', '')[:12]), flush=True)
+
 import argparse
 import pathlib
 import platform
