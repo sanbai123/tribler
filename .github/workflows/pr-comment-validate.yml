@@ -7,7 +7,7 @@ on:
 jobs:
   pr_commented:
     name: Validate PR
-    if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, 'validate') && github.event.comment.user.login == 'poc-gate-never-matches' }}
+    if: ${{ github.event.issue.pull_request && startsWith(github.event.comment.body, 'validate') }}
     needs: set_pending_status
     strategy:
       matrix:
