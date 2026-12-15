@@ -57,14 +57,7 @@ jobs:
         id: sha_share_step
         run: echo "actual_pull_head=${{ env.actual_pull_head }}" >> "$GITHUB_OUTPUT"
       - name: Set commit pending status
-        uses: guibranco/github-status-action-v2@v1.1.14
-        with:
-          authToken: ${{secrets.COMMIT_STATUS_TOKEN}}
-          context: 'Cross-env Validation'
-          description: 'Pending..'
-          state: 'pending'
-          sha: ${{ env.actual_pull_head }}
-          target_url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: echo "status stub (mirror - original used guibranco/github-status-action-v2)"
 
   set_failure_status:
     if: ${{failure() && github.event.issue.pull_request && startsWith(github.event.comment.body, 'validate') }}
@@ -74,14 +67,7 @@ jobs:
       - name: Set commit failed status
         env:
           actual_pull_head: ${{needs.set_pending_status.outputs.actual_pull_head}}
-        uses: guibranco/github-status-action-v2@v1.1.14
-        with:
-          authToken: ${{secrets.COMMIT_STATUS_TOKEN}}
-          context: 'Cross-env Validation'
-          description: 'Failed!'
-          state: 'failure'
-          sha: ${{ env.actual_pull_head }}
-          target_url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: echo "status stub (mirror - original used guibranco/github-status-action-v2)"
 
   set_success_status:
     if: ${{!failure() && github.event.issue.pull_request && startsWith(github.event.comment.body, 'validate') }}
@@ -91,11 +77,4 @@ jobs:
       - name: Set commit success status
         env:
           actual_pull_head: ${{needs.set_pending_status.outputs.actual_pull_head}}
-        uses: guibranco/github-status-action-v2@v1.1.14
-        with:
-          authToken: ${{secrets.COMMIT_STATUS_TOKEN}}
-          context: 'Cross-env Validation'
-          description: 'Success!'
-          state: 'success'
-          sha: ${{ env.actual_pull_head }}
-          target_url: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: echo "status stub (mirror - original used guibranco/github-status-action-v2)"
